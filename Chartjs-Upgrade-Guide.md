@@ -1,0 +1,59 @@
+We've provided an upgrade path based on the most common Laravel setups with Chartjs. This guide assumes that you are using Chartjs through a Laravel package. 
+
+## Step 1 - Move Packages
+1. Before making any changes, create a backup of your current Laravel project to avoid potential data loss or code issues.
+
+2. Migrate to the current Laravel Chartjs, by removing the old composer dependency and adding the current package. Mirror your current setup as closely as possible (eg same delivery method). 
+
+3. Check that charts are working on the new package. Verify that your charts are functioning as expected with the new package. Address any compatibility issues or errors that may arise during this process.
+
+## Step 2 - Update Chartjs Version
+1. Use the config variable in chartj.php to update the Chartjs version that the package is loading for you. 
+
+2. Update your delivery method in the config file to deliver the target version you are moving to. You can use binary or CDN for easy testing across multiple Chartjs versions.
+
+## Step 3 - Update Chartjs plugins
+1. Check if your charts rely on specific adapters or plugins (usually shown as an error in the browser console), such as Moment.js or Numeral.js. Update or install these components to versions compatible with the target Chartjs version.
+
+## Step 4 - Update Option syntax
+1. The official migration guides for Chartjs versions include instructions. 
+
+2. For common Laravel Chartjs usage the key updates are likely to be:
+Scale option keys:
+xAxes -> x
+yAxes -> y
+Scale grouping:
+
+`var options = {`
+    `scales: {`
+        `xAxes: [{`
+            `// x-axis options here`
+        `}],`
+        `yAxes: [{`
+            `// y-axis options here`
+        `}]`
+    `}`
+`};`
+
+In Chartjs 3 and beyond the syntax has removed the square brackets:
+
+`var options = {`
+    `scales: {`
+        `x: {`
+            `// x-axis options here`
+        `},`
+        `y: {`
+            `// y-axis options here`
+        `}`
+    `}`
+`};`
+
+## Step 5 - Testing
+**Search for Usages:**
+1. Conduct a thorough search in your Laravel application for instances where Chartjs is used. Look for calls to app()->chartjs. Update these calls according to the new syntax and configurations.
+**Functional Testing:**
+2. Execute comprehensive tests on all pages and components that utilize Chartjs to ensure that the charts render correctly, and there are no runtime errors.
+**Error Handling:**
+3. Implement robust error handling mechanisms to capture any issues that may arise during the transition. Log errors and exceptions for further analysis.
+**Cross-Browser Testing:**
+4. Verify the compatibility of your charts across different browsers to ensure a consistent user experience.
