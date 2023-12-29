@@ -36,10 +36,11 @@ xAxes -> x
 yAxes -> y
 ```
 
-Update the scale grouping syntax from the Chartjs version 2 brackets (which used square brackets):
+Update the scale grouping syntax from the Chartjs version 2 brackets (which used square brackets). In Chartjs 3 and beyond the scale options syntax has removed the square brackets.
 
-```
-var options = {
+```js
+// Version 2
+->optionsRaw("{
     scales: {
         xAxes: [{
             // x-axis options here
@@ -48,13 +49,10 @@ var options = {
             // y-axis options here
         }]
     }
-};
-```
+}");
 
-In Chartjs 3 and beyond the scale options syntax has removed the square brackets:
-
-```
-var options = {
+// Version 3
+->optionsRaw("{
     scales: {
         x: {
             // x-axis options here
@@ -63,10 +61,40 @@ var options = {
             // y-axis options here
         }
     }
-};
+}");
 ```
 
-## Step 5 - Testing
+## Step 5 - Update Tooltip syntax
+1. The namespace for the hover label tooltips has moved from options->tooltips to options->plugins->tooltip (note the change to singular). And the data that the tooltip should reference for a callback (mini Javascript functions) has moved from dataset->data to context->dataset->data 
+
+```js
+// Version 2
+->optionsRaw("{
+    tooltips: {
+        callbacks: {
+            label: function(tooltipItem, data) {
+                // ... existing code references (data)
+            }
+        }
+    }
+}");
+
+// Version 3
+->optionsRaw("{
+    plugins: {
+        tooltip: {
+            callbacks: {
+                label: function(context) {
+                    // ... updated code references (context.dataset.data)
+                }
+            }
+        }
+    }
+}");
+```
+
+
+## Step 6 - Testing
 **Search for Usages:**
 1. Search inside your Laravel application for instances where Chartjs is used and check that the charts are rendering as expected. One way to find the chart usages is to look for calls to: 
 
