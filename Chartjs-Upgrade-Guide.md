@@ -3,7 +3,15 @@ We've provided an upgrade path based on the most common Laravel setups with Char
 ## Step 1 - Move Packages
 1. Before making any changes, create a backup of your current Laravel project to avoid potential data loss or code issues.
 
-2. Migrate to the current Laravel Chartjs, by removing the old composer dependency and adding the current package. Mirror your current setup as closely as possible (eg same delivery method). 
+2. Migrate to the current Laravel Chartjs, by removing the old composer dependency (varies depending on your current setup):
+
+`composer remove fx3costa/laravelchartjs`
+
+`composer remove vitopedro/laravel-chartjs`
+
+3. Adding the current version of the new Laravel Chartjs package. Mirror your current setup as closely as possible (eg same delivery method). 
+
+`composer require icehouse-ventures/laravel-chartjs`
 
 3. Check that charts are working on the new package. Verify that your charts are functioning as expected with the new package. Address any compatibility issues or errors that may arise during this process.
 
@@ -19,34 +27,43 @@ We've provided an upgrade path based on the most common Laravel setups with Char
 1. The official migration guides for Chartjs versions include instructions. 
 
 2. For common Laravel Chartjs usage the key updates are likely to be:
-Scale option keys:
+
+Scale option keys can be updated by running a find and replace or refactor on your code base:
+
+`
 xAxes -> x
 yAxes -> y
-Scale grouping:
+`
 
-`var options = {`
-    `scales: {`
-        `xAxes: [{`
-            `// x-axis options here`
-        `}],`
-        `yAxes: [{`
-            `// y-axis options here`
-        `}]`
-    `}`
-`};`
+Update the scale grouping syntax from the Chartjs version 2 brackets (which used square brackets):
 
-In Chartjs 3 and beyond the syntax has removed the square brackets:
+`
+var options = {
+    scales: {
+        xAxes: [{
+            // x-axis options here
+        }],
+        yAxes: [{
+            // y-axis options here
+        }]
+    }
+};
+`
 
-`var options = {`
-    `scales: {`
-        `x: {`
-            `// x-axis options here`
-        `},`
-        `y: {`
-            `// y-axis options here`
-        `}`
-    `}`
-`};`
+In Chartjs 3 and beyond the scale options syntax has removed the square brackets:
+
+`
+var options = {
+    scales: {
+        x: {
+            // x-axis options here
+        },
+        y: {
+            // y-axis options here
+        }
+    }
+};
+`
 
 ## Step 5 - Testing
 **Search for Usages:**
