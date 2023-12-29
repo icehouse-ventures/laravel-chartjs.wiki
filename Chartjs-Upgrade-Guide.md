@@ -24,20 +24,21 @@ We've provided an upgrade path based on the most common Laravel setups with Char
 1. Check if your charts rely on specific adapters or plugins (usually shown as an error in the browser console), such as Moment.js or Numeral.js. Update or install these components to versions compatible with the target Chartjs version.
 
 ## Step 4 - Update Option syntax
-1. The official migration guides for Chartjs versions include instructions. 
+1. The official migration guides for Chartjs versions include instructions for specific versions and options that need to be checked. 
 
-2. For common Laravel Chartjs usage the key updates are likely to be:
+2. For common Laravel Chartjs usage the key updates needed are most likely to be:
 
 Scale option keys can be updated by running a find and replace or refactor on your code base:
 
-`
+```
 xAxes -> x
+
 yAxes -> y
-`
+```
 
 Update the scale grouping syntax from the Chartjs version 2 brackets (which used square brackets):
 
-`
+```
 var options = {
     scales: {
         xAxes: [{
@@ -48,11 +49,11 @@ var options = {
         }]
     }
 };
-`
+```
 
 In Chartjs 3 and beyond the scale options syntax has removed the square brackets:
 
-`
+```
 var options = {
     scales: {
         x: {
@@ -63,14 +64,22 @@ var options = {
         }
     }
 };
-`
+```
 
 ## Step 5 - Testing
 **Search for Usages:**
-1. Conduct a thorough search in your Laravel application for instances where Chartjs is used. Look for calls to app()->chartjs. Update these calls according to the new syntax and configurations.
+1. Search inside your Laravel application for instances where Chartjs is used and check that the charts are rendering as expected. One way to find the chart usages is to look for calls to: 
+
+`app()->chartjs`
+
 **Functional Testing:**
+
 2. Execute comprehensive tests on all pages and components that utilize Chartjs to ensure that the charts render correctly, and there are no runtime errors.
+
 **Error Handling:**
+
 3. Implement robust error handling mechanisms to capture any issues that may arise during the transition. Log errors and exceptions for further analysis.
+
 **Cross-Browser Testing:**
+
 4. Verify the compatibility of your charts across different browsers to ensure a consistent user experience.
