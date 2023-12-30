@@ -1,4 +1,4 @@
-We've provided an upgrade path based on the most common Laravel setups with Chartjs. This guide assumes that you are using Chartjs through a Laravel package. 
+We've provided an upgrade path based on the most common Laravel setups with Chartjs. This guide assumes that you are using Chartjs through a Laravel package, currently running Chartjs version 2 and wanting to move to Chartjs 3 or 4.
 
 ## Step 1 - Upgrade the Laravel Package
 1. Before making any changes, create a backup of your current Laravel project to avoid potential data loss or code issues.
@@ -85,8 +85,10 @@ We've provided an upgrade path based on the most common Laravel setups with Char
 }");
 ```
 
+## Step 6 - Update Title syntax
+1. Headings (called title in Chartjs) are now namespaced under 'plugins' so you will need to move any titles in the Options() or OptionsRaw() declarations inside the plugins options grouping. 
 
-## Step 6 - Testing
+## Step 7 - Testing
 **Search for Usages:**
 1. Search inside your Laravel application for instances where Chartjs is used and check that the charts are rendering as expected. One way to find the chart usages is to look for calls to: 
 
